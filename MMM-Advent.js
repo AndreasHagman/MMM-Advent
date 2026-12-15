@@ -47,9 +47,14 @@ Module.register("MMM-Advent", {
         return offset;
     },
 
+    // Whole calendar days from today until the end date (Christmas Eve by
+    // default): 9 on Dec 15, 1 on Dec 23, 0 on Dec 24 itself. Time of day is
+    // ignored, and Math.round absorbs DST shifts between the two midnights.
     daysRemaining(now, end) {
         const msPerDay = 24 * 60 * 60 * 1000;
-        return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / msPerDay));
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const endDay = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+        return Math.max(0, Math.round((endDay.getTime() - today.getTime()) / msPerDay));
     },
 
     renderTickMarks(height, candleStart, candleEnd, color, topInset) {
@@ -122,7 +127,11 @@ Module.register("MMM-Advent", {
         const height = this.config.height;
         const candleTopSpace = 55;
         const candleStart = 70;
-        const candleEnd = 15;
+        // The garland (top at height - 66) and the days badge sit at the foot
+        // of the candle. Stop the marks and the burn above them, so the last
+        // marks aren't hidden behind the decorations and a decorated stub
+        // remains on the final day.
+        const candleEnd = 75;
         const flameSpace = 40;
         const topInset = candleTopSpace + Math.round(offset * (height - candleTopSpace - candleEnd));
 

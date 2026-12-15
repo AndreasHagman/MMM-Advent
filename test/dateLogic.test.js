@@ -32,6 +32,40 @@ function computeOffset(now, start, end) {
   return offset;
 }
 
+// Mirrors MMM-Advent.js `daysRemaining`
+function daysRemaining(now, end) {
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endDay = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+  return Math.max(0, Math.round((endDay.getTime() - today.getTime()) / msPerDay));
+}
+
+describe('daysRemaining (days until Christmas Eve)', () => {
+  const end = new Date(2026, 11, 24, 23, 59, 59);
+
+  it('counts whole days until Dec 24, ignoring the time of day', () => {
+    assert.equal(daysRemaining(new Date(2026, 11, 15, 0, 0, 1), end), 9);
+    assert.equal(daysRemaining(new Date(2026, 11, 15, 17, 45), end), 9);
+    assert.equal(daysRemaining(new Date(2026, 11, 15, 23, 59, 59), end), 9);
+  });
+
+  it('is 1 on Dec 23 and 0 on Christmas Eve itself', () => {
+    assert.equal(daysRemaining(new Date(2026, 11, 23, 12, 0), end), 1);
+    assert.equal(daysRemaining(new Date(2026, 11, 24, 0, 0), end), 0);
+    assert.equal(daysRemaining(new Date(2026, 11, 24, 20, 0), end), 0);
+  });
+
+  it('is 23 on Dec 1 and never negative after the end', () => {
+    assert.equal(daysRemaining(new Date(2026, 11, 1, 8, 0), end), 23);
+    assert.equal(daysRemaining(new Date(2026, 11, 26), end), 0);
+  });
+
+  it('is unaffected by a DST change between today and the end date', () => {
+    // Europe/Oslo leaves DST on the last Sunday of October.
+    assert.equal(daysRemaining(new Date(2026, 9, 20, 12, 0), new Date(2026, 10, 10, 23, 59, 59)), 21);
+  });
+});
+
 describe('resolveDates', () => {
   it('defaults to Dec 1 - Dec 24 of the current year when start/end are unset', () => {
     const now = new Date(2026, 5, 15); // June 2026, arbitrary "today"

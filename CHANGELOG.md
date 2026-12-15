@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) 
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+### Fixed
+- `ornate-holiday`: the days badge now counts whole days until Christmas Eve (9 on Dec 15, 0 on Dec 24) instead of days left of the candle including today (it showed 1 on Christmas Eve)
+- `ornate-holiday`: marks 21-24 were hidden behind the garland and the days badge; the marks and the burn now stop above the decorations
+
 ## [2.0.0] - 2026-09-18
 ### Changed
 - Forked to a personal GitHub fork (`AndreasHagman/MMM-Advent`)
