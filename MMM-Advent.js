@@ -7,6 +7,7 @@ Module.register("MMM-Advent", {
         showMarkNumbers: true,
         showDaysBadge: true, // ornate-holiday theme only
         height: 425,
+        scale: 1, // size multiplier for the whole candle, e.g. 1.3 = 30 % larger
         showFlameBeforeStart: false,
         enableAnimation: true,
         updateInterval: 10 * 60 * 1000
@@ -106,7 +107,7 @@ Module.register("MMM-Advent", {
                </g>`
             : "";
 
-        return `<svg class="advent-svg" viewBox="0 0 90 ${height}" width="90" height="${height}">
+        return `<svg class="advent-svg" viewBox="0 0 90 ${height}" width="${this.scaled(90)}" height="${this.scaled(height)}">
             <defs>
                 <linearGradient id="mg-wax" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#f5f0e6"/>
@@ -154,7 +155,7 @@ Module.register("MMM-Advent", {
                </g>`
             : "";
 
-        return `<svg class="advent-svg" viewBox="0 0 100 ${height}" width="100" height="${height}">
+        return `<svg class="advent-svg" viewBox="0 0 100 ${height}" width="${this.scaled(100)}" height="${this.scaled(height)}">
             <defs>
                 <radialGradient id="oh-glow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#ffcf6b" stop-opacity="1"/>
@@ -170,6 +171,12 @@ Module.register("MMM-Advent", {
             ${badge}
             ${flame}
         </svg>`;
+    },
+
+    // Rendered size in px; the viewBox stays the same, so the whole drawing scales.
+    scaled(px) {
+        const scale = Number(this.config.scale);
+        return Math.round(px * (scale > 0 ? scale : 1));
     },
 
     getDom() {

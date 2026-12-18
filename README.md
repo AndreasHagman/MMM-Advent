@@ -32,6 +32,7 @@ Already present in this MagicMirror install at `modules/MMM-Advent`, tracked on 
 | `showMarkNumbers` | `true` | Show a number next to each tick mark |
 | `showDaysBadge` | `true` | Show the gold "days remaining" badge (`ornate-holiday` only) |
 | `height` | `425` | Candle height in pixels |
+| `scale` | `1` | Size multiplier for the whole candle (width and height), e.g. `1.3` for 30 % larger |
 | `showFlameBeforeStart` | `false` | Show the flame before the start date |
 | `enableAnimation` | `true` | Enable the flame flicker animation |
 | `updateInterval` | `600000` | Refresh interval in milliseconds (10 sec minimum) |
