@@ -32,3 +32,8 @@
     font-weight: bold;
     fill: #8c1a1a;
 }
+
+/* Let a large flame's soft glow spill past the candle's sides instead of being clipped. */
+.advent-svg {
+    overflow: visible;
+}

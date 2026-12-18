@@ -8,6 +8,7 @@ Module.register("MMM-Advent", {
         showDaysBadge: true, // ornate-holiday theme only
         height: 425,
         scale: 1, // size multiplier for the whole candle, e.g. 1.3 = 30 % larger
+        flameScale: 1, // size multiplier for the flame and its glow only, e.g. 1.5
         showFlameBeforeStart: false,
         enableAnimation: true,
         updateInterval: 10 * 60 * 1000
@@ -99,15 +100,18 @@ Module.register("MMM-Advent", {
 
         const flame = showFlame
             ? `<g style="transform: translateY(${topInset - flameSpace}px)">
+                   <g transform="${this.flameTransform(45, 20)}">
                    <ellipse cx="45" cy="0" rx="30" ry="30" fill="url(#mg-glow)"/>
                    <g class="flame-group">
                        <path d="M45 -22 C 51 -8, 56 0, 45 20 C 34 0, 39 -8, 45 -22 Z" fill="#ffb347"/>
                        <path d="M45 -10 C 48 -2, 51 2, 45 14 C 39 2, 42 -2, 45 -10 Z" fill="#fff3d6"/>
                    </g>
+                   </g>
                </g>`
             : "";
+        const pad = this.flamePad(42);
 
-        return `<svg class="advent-svg" viewBox="0 0 90 ${height}" width="${this.scaled(90)}" height="${this.scaled(height)}">
+        return `<svg class="advent-svg" viewBox="0 ${-pad} 90 ${height + pad}" width="${this.scaled(90)}" height="${this.scaled(height + pad)}">
             <defs>
                 <linearGradient id="mg-wax" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#f5f0e6"/>
@@ -140,13 +144,16 @@ Module.register("MMM-Advent", {
 
         const flame = showFlame
             ? `<g style="transform: translateY(${topInset - flameSpace}px)">
+                   <g transform="${this.flameTransform(50, 22)}">
                    <ellipse cx="50" cy="0" rx="36" ry="36" fill="url(#oh-glow)"/>
                    <g class="flame-group">
                        <path d="M50 -25 C 58 -8, 62 0, 50 22 C 38 0, 42 -8, 50 -25 Z" fill="#ff9d2f"/>
                        <path d="M50 -12 C 53 -2, 55 2, 50 16 C 45 2, 47 -2, 50 -12 Z" fill="#fff7dc"/>
                    </g>
+                   </g>
                </g>`
             : "";
+        const pad = this.flamePad(47);
 
         const badge = this.config.showDaysBadge
             ? `<g class="days-badge">
@@ -155,7 +162,7 @@ Module.register("MMM-Advent", {
                </g>`
             : "";
 
-        return `<svg class="advent-svg" viewBox="0 0 100 ${height}" width="${this.scaled(100)}" height="${this.scaled(height)}">
+        return `<svg class="advent-svg" viewBox="0 ${-pad} 100 ${height + pad}" width="${this.scaled(100)}" height="${this.scaled(height + pad)}">
             <defs>
                 <radialGradient id="oh-glow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#ffcf6b" stop-opacity="1"/>
@@ -171,6 +178,22 @@ Module.register("MMM-Advent", {
             ${badge}
             ${flame}
         </svg>`;
+    },
+
+    flameScaleValue() {
+        const scale = Number(this.config.flameScale);
+        return scale > 0 ? scale : 1;
+    },
+
+    // Scales the flame and glow around the flame's base, so it grows upwards from the wick.
+    flameTransform(cx, baseY) {
+        const s = this.flameScaleValue();
+        return s === 1 ? "" : `translate(${cx} ${baseY}) scale(${s}) translate(${-cx} ${-baseY})`;
+    },
+
+    // Extra room above the candle for a larger flame, so it is not cut off while the candle is full.
+    flamePad(flameHeight) {
+        return Math.max(0, Math.ceil(flameHeight * (this.flameScaleValue() - 1)));
     },
 
     // Rendered size in px; the viewBox stays the same, so the whole drawing scales.
